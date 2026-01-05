@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Deploy - Redirect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 50px;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        h1 { font-size: 3em; margin-bottom: 20px; }
+        .button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 20px 40px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px;
+            transition: all 0.3s;
+        }
+        .button:hover {
+            background: #ff5252;
+            transform: scale(1.1);
+        }
+        .countdown {
+            font-size: 2em;
+            color: #ffeb3b;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 FAST DEPLOY</h1>
+        <h2>কলমাকান্দা যুব রক্তদান ফাউন্ডেশন</h2>
+        
+        <div class="countdown" id="countdown">Auto-redirect in 5 seconds...</div>
+        
+        <a href="https://app.netlify.com/drop" target="_blank" class="button">
+            🚀 DEPLOY NOW - CLICK HERE
+        </a>
+        
+        <div style="margin-top: 30px; font-size: 1.2em;">
+            <p><strong>Instructions:</strong></p>
+            <p>1. Click the button above</p>
+            <p>2. Drag your <code>out</code> folder</p>
+            <p>3. Get live URL in 30 seconds!</p>
+        </div>
+        
+        <div style="margin-top: 20px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px;">
+            <strong>Admin Access:</strong><br>
+            Email: admin@kalmakandaybdf.org<br>
+            Password: KYBDF@2024
+        </div>
+    </div>
+
+    <script>
+        let count = 5;
+        const countdown = document.getElementById('countdown');
+        
+        const timer = setInterval(() => {
+            count--;
+            countdown.textContent = `Auto-redirect in ${count} seconds...`;
+            
+            if (count <= 0) {
+                clearInterval(timer);
+                countdown.textContent = 'Redirecting now...';
+                window.open('https://app.netlify.com/drop', '_blank');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

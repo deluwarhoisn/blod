@@ -30,7 +30,7 @@ function Counter({ target, isVisible }: { target: number; isVisible: boolean }) 
     return () => clearInterval(timer)
   }, [target, isVisible])
 
-  return <span>{count}</span>
+  return <span>{count}+</span>
 }
 
 export default function Stats() {
@@ -70,6 +70,18 @@ export default function Stats() {
               </div>
             </div>
           ))}
+        </div>
+        
+        {/* Additional Information */}
+        <div className="mt-12 text-center">
+          <p className="text-lg text-gray-600 mb-4">
+            আমাদের লক্ষ্য: কলমাকান্দা উপজেলায় রক্তের সংকট দূর করা
+          </p>
+          <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-500 max-w-2xl mx-auto">
+            <p className="text-green-700 font-semibold">
+              "কলমাকান্দা যুব রক্তদান ফাউন্ডেশন" সবার পাশে, সব সময় ।
+            </p>
+          </div>
         </div>
       </div>
     </section>

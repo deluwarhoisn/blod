@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netlify Deployment Instructions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .step {
+            background: rgba(255, 255, 255, 0.2);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+        }
+        .step h3 {
+            color: #ffeb3b;
+            margin-top: 0;
+        }
+        .button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        .button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .admin-info {
+            background: rgba(76, 175, 80, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .warning {
+            background: rgba(255, 193, 7, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #ffc107;
+        }
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        .file-list {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Netlify Deployment</h1>
+        <h2 style="text-align: center; color: #4fc3f7;">কলমাকান্দা যুব রক্তদান ফাউন্ডেশন</h2>
+
+        <div class="warning">
+            <strong>⚠️ গুরুত্বপূর্ণ:</strong> প্রথমে <code>deploy.bat</code> file টি run করুন build তৈরি করার জন্য।
+        </div>
+
+        <div class="step">
+            <h3>📦 Step 1: Build তৈরি করুন</h3>
+            <p>Terminal এ এই command টি run করুন:</p>
+            <div class="file-list">npm run build</div>
+            <p>অথবা <code>deploy.bat</code> file টি double-click করুন।</p>
+        </div>
+
+        <div class="step">
+            <h3>🌐 Step 2: Netlify এ যান</h3>
+            <p>নিচের button এ click করে Netlify website এ যান:</p>
+            <a href="https://netlify.com" target="_blank" class="button">🚀 Netlify এ যান</a>
+        </div>
+
+        <div class="step">
+            <h3>👤 Step 3: Account তৈরি করুন</h3>
+            <p>Netlify এ Sign up করুন (GitHub account দিয়ে সহজ)।</p>
+        </div>
+
+        <div class="step">
+            <h3>📤 Step 4: Site Deploy করুন</h3>
+            <ol>
+                <li><strong>"Add new site"</strong> button এ click করুন</li>
+                <li><strong>"Deploy manually"</strong> option select করুন</li>
+                <li>আপনার project folder থেকে <strong><code>out</code> folder টি drag করে drop</strong> করুন</li>
+                <li>Deploy complete হওয়ার জন্য অপেক্ষা করুন (2-3 মিনিট)</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>🎉 Step 5: Live URL পান</h3>
+            <p>Deploy complete হলে আপনি একটি live URL পাবেন, যেমন:</p>
+            <div class="file-list">https://amazing-site-123456.netlify.app</div>
+        </div>
+
+        <div class="admin-info">
+            <h3>🔐 Admin Access Information</h3>
+            <p><strong>Admin URL:</strong> <code>your-site.netlify.app/admin/login</code></p>
+            <p><strong>Email:</strong> <code>admin@kalmakandaybdf.org</code></p>
+            <p><strong>Password:</strong> <code>KYBDF@2024</code></p>
+        </div>
+
+        <div class="step">
+            <h3>📁 Deploy করার জন্য প্রয়োজনীয় Files</h3>
+            <div class="file-list">
+✅ out/ folder (main deployment folder)<br>
+✅ netlify.toml (configuration)<br>
+✅ next.config.js (Next.js settings)<br>
+✅ package.json (dependencies)
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>💡 Tips:</strong>
+            <ul>
+                <li>Deploy করার আগে <code>out</code> folder আছে কিনা check করুন</li>
+                <li>Internet connection ভালো আছে কিনা নিশ্চিত করুন</li>
+                <li>Deploy complete হতে 2-5 মিনিট সময় লাগতে পারে</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="https://netlify.com" target="_blank" class="button">🚀 এখনই Deploy করুন</a>
+            <a href="mailto:kalmakandaybdf@gmail.com" class="button">📧 সাহায্য চান</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px; opacity: 0.8;">
+            <p><strong>"রক্তের বন্ধনে গড়ি, মানবিক কলমাকান্দা"</strong> ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-open Netlify after 5 seconds
+        setTimeout(() => {
+            if (confirm('Netlify website খুলবেন?')) {
+                window.open('https://netlify.com', '_blank');
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

@@ -41,38 +41,71 @@ export default function RequestPage() {
     setShowSuccess(false)
     setShowError(false)
 
-    // Generate request ID
-    const newRequestId = 'REQ' + Date.now().toString().slice(-6)
+    // Generate request ID with KYBDF prefix
+    const newRequestId = 'KYBDF' + Date.now().toString().slice(-6)
     setRequestId(newRequestId)
+
+    // Create request object
+    const requestData = {
+      id: Date.now().toString(),
+      requestId: newRequestId,
+      patientName: formData.patientName,
+      patientAge: parseInt(formData.patientAge),
+      disease: formData.disease,
+      bloodGroup: formData.bloodGroup,
+      bloodBags: parseInt(formData.bloodBags),
+      neededDate: formData.neededDate,
+      urgency: formData.urgency as 'emergency' | 'urgent' | 'normal',
+      hospital: formData.hospital,
+      hospitalAddress: formData.hospitalAddress,
+      doctorName: formData.doctorName,
+      contactName: formData.contactName,
+      contactPhone: formData.contactPhone,
+      alternatePhone: formData.alternatePhone,
+      relation: formData.relation,
+      additionalInfo: formData.additionalInfo,
+      status: 'pending' as const,
+      createdAt: new Date().toISOString()
+    }
 
     // Simulate API call
     setTimeout(() => {
-      setIsLoading(false)
-      setShowSuccess(true)
-      
-      // Reset form
-      setFormData({
-        patientName: '',
-        patientAge: '',
-        disease: '',
-        bloodGroup: '',
-        bloodBags: '',
-        neededDate: '',
-        urgency: '',
-        hospital: '',
-        hospitalAddress: '',
-        doctorName: '',
-        contactName: '',
-        contactPhone: '',
-        alternatePhone: '',
-        relation: '',
-        additionalInfo: ''
-      })
+      try {
+        // Save to localStorage
+        const existingRequests = JSON.parse(localStorage.getItem('bloodRequests') || '[]')
+        existingRequests.push(requestData)
+        localStorage.setItem('bloodRequests', JSON.stringify(existingRequests))
 
-      // Hide success message after 8 seconds
-      setTimeout(() => {
-        setShowSuccess(false)
-      }, 8000)
+        setIsLoading(false)
+        setShowSuccess(true)
+        
+        // Reset form
+        setFormData({
+          patientName: '',
+          patientAge: '',
+          disease: '',
+          bloodGroup: '',
+          bloodBags: '',
+          neededDate: '',
+          urgency: '',
+          hospital: '',
+          hospitalAddress: '',
+          doctorName: '',
+          contactName: '',
+          contactPhone: '',
+          alternatePhone: '',
+          relation: '',
+          additionalInfo: ''
+        })
+
+        // Hide success message after 8 seconds
+        setTimeout(() => {
+          setShowSuccess(false)
+        }, 8000)
+      } catch (error) {
+        setIsLoading(false)
+        setShowError(true)
+      }
     }, 2000)
   }
 
@@ -434,9 +467,29 @@ export default function RequestPage() {
                 <p className="mb-2">
                   আপনার রক্তের আবেদন সফলভাবে জমা দেওয়া হয়েছে। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।
                 </p>
-                <p>
-                  <strong>আবেদন নম্বর:</strong> <span className="font-mono">{requestId}</span>
+                <p className="mb-4">
+                  <strong>আবেদন নম্বর:</strong> <span className="font-mono text-lg bg-white px-2 py-1 rounded">{requestId}</span>
                 </p>
+                <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-400">
+                  <p className="text-blue-700 font-medium mb-2">
+                    <FaPhone className="inline mr-2" />
+                    জরুরি প্রয়োজনে সরাসরি কল করুন:
+                  </p>
+                  <p className="text-blue-800 text-xl font-bold">
+                    +৮৮ ০৯৬ ৩৮ ৫৫ ৮০ ৫৭
+                  </p>
+                </div>
+                <p className="text-sm text-gray-600 mt-3">
+                  আবেদন নম্বরটি সংরক্ষণ করুন। এটি দিয়ে আপনার আবেদনের অবস্থা জানতে পারবেন।
+                </p>
+                <div className="mt-4">
+                  <Link
+                    href="/track"
+                    className="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                  >
+                    আবেদন ট্র্যাক করুন
+                  </Link>
+                </div>
               </div>
             )}
 

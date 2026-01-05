@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { FaHeart, FaSearch, FaPhone, FaMapMarkerAlt, FaBirthdayCake, FaCalendar } from 'react-icons/fa'
+import { useLanguage } from '@/lib/LanguageContext'
 
 interface Donor {
   name: string
@@ -78,6 +79,7 @@ export default function DonorsPage() {
     area: '',
     name: ''
   })
+  const { t } = useLanguage()
 
   const handleFilterChange = (key: string, value: string) => {
     const newFilters = { ...filters, [key]: value }
@@ -107,32 +109,34 @@ export default function DonorsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <Link href="/" className="flex items-center text-white text-xl font-bold hover:text-blood-light transition-colors">
-              <FaHeart className="mr-2" />
-              কলমাকান্দা যুব রক্তদান ফাউন্ডেশন
+              <div className="w-8 h-8 mr-2 flex items-center justify-center bg-red-500 rounded-full">
+                <span className="text-white text-sm">❤</span>
+              </div>
+              {t('orgShortName')}
             </Link>
             <div className="hidden md:flex space-x-8">
-              <Link href="/" className="text-white hover:text-blood-light transition-colors">হোম</Link>
-              <Link href="/donors" className="text-white hover:text-blood-light transition-colors">রক্তদাতা</Link>
-              <Link href="/request" className="text-white hover:text-blood-light transition-colors">রক্তের আবেদন</Link>
+              <Link href="/" className="text-white hover:text-blood-light transition-colors">{t('home')}</Link>
+              <Link href="/donors" className="text-white hover:text-blood-light transition-colors">{t('donors')}</Link>
+              <Link href="/request" className="text-white hover:text-blood-light transition-colors">{t('bloodRequest')}</Link>
             </div>
           </div>
         </div>
       </nav>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-4xl font-bold text-center text-blood mb-12">রক্তদাতাদের তালিকা</h1>
+        <h1 className="text-4xl font-bold text-center text-blood mb-12">{t('donorsList')}</h1>
         
         {/* Search Section */}
         <div className="bg-white p-8 rounded-2xl shadow-lg mb-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div>
-              <label className="block text-sm font-bold text-gray-700 mb-2">রক্তের গ্রুপ</label>
+              <label className="block text-sm font-bold text-gray-700 mb-2">{t('bloodGroup')}</label>
               <select
                 value={filters.bloodGroup}
                 onChange={(e) => handleFilterChange('bloodGroup', e.target.value)}
                 className="form-input"
               >
-                <option value="">সব গ্রুপ</option>
+                <option value="">{t('allGroups')}</option>
                 <option value="A+">A+</option>
                 <option value="A-">A-</option>
                 <option value="B+">B+</option>
@@ -145,13 +149,13 @@ export default function DonorsPage() {
             </div>
             
             <div>
-              <label className="block text-sm font-bold text-gray-700 mb-2">এলাকা</label>
+              <label className="block text-sm font-bold text-gray-700 mb-2">{t('area')}</label>
               <select
                 value={filters.area}
                 onChange={(e) => handleFilterChange('area', e.target.value)}
                 className="form-input"
               >
-                <option value="">সব এলাকা</option>
+                <option value="">{t('allAreas')}</option>
                 <option value="কলমাকান্দা সদর">কলমাকান্দা সদর</option>
                 <option value="রানীগঞ্জ">রানীগঞ্জ</option>
                 <option value="ঠাকুরাকোনা">ঠাকুরাকোনা</option>
@@ -160,12 +164,12 @@ export default function DonorsPage() {
             </div>
             
             <div>
-              <label className="block text-sm font-bold text-gray-700 mb-2">নাম খুঁজুন</label>
+              <label className="block text-sm font-bold text-gray-700 mb-2">{t('searchName')}</label>
               <input
                 type="text"
                 value={filters.name}
                 onChange={(e) => handleFilterChange('name', e.target.value)}
-                placeholder="নাম লিখুন..."
+                placeholder={t('searchPlaceholder')}
                 className="form-input"
               />
             </div>
@@ -179,7 +183,7 @@ export default function DonorsPage() {
                 className="w-full bg-gray-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-gray-600 transition-colors"
               >
                 <FaSearch className="inline mr-2" />
-                রিসেট
+                {t('reset')}
               </button>
             </div>
           </div>
@@ -206,11 +210,11 @@ export default function DonorsPage() {
                 <div className="space-y-2 mb-4 text-gray-600">
                   <div className="flex items-center">
                     <FaBirthdayCake className="text-blood mr-2 w-4" />
-                    <span>{donor.age} বছর</span>
+                    <span>{donor.age} {t('age')}</span>
                   </div>
                   <div className="flex items-center">
                     <FaCalendar className="text-blood mr-2 w-4" />
-                    <span>শেষ দান: {donor.lastDonation}</span>
+                    <span>{t('lastDonation')}: {donor.lastDonation}</span>
                   </div>
                 </div>
                 
@@ -220,7 +224,7 @@ export default function DonorsPage() {
                     className="bg-green-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors flex items-center space-x-2"
                   >
                     <FaPhone />
-                    <span>যোগাযোগ</span>
+                    <span>{t('contactBtn')}</span>
                   </button>
                   
                   <span className={`px-3 py-1 rounded-full text-sm font-bold ${
@@ -228,7 +232,7 @@ export default function DonorsPage() {
                       ? 'bg-green-100 text-green-600' 
                       : 'bg-red-100 text-red-600'
                   }`}>
-                    {donor.available ? 'উপলব্ধ' : 'অনুপলব্ধ'}
+                    {donor.available ? t('available') : t('unavailable')}
                   </span>
                 </div>
               </div>
@@ -237,7 +241,7 @@ export default function DonorsPage() {
         ) : (
           <div className="text-center py-16">
             <FaSearch className="text-6xl text-gray-300 mx-auto mb-4" />
-            <p className="text-xl text-gray-500">কোনো রক্তদাতা পাওয়া যায়নি। অনুগ্রহ করে অন্য শর্ত দিয়ে খুঁজুন।</p>
+            <p className="text-xl text-gray-500">{t('noDonorsFound')}</p>
           </div>
         )}
       </div>

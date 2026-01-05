@@ -1,8 +1,11 @@
 'use client'
 
 import { FaArrowDown } from 'react-icons/fa'
+import { useLanguage } from '@/lib/LanguageContext'
 
 export default function Hero() {
+  const { t } = useLanguage()
+
   const scrollToContact = () => {
     const element = document.getElementById('contact')
     if (element) {
@@ -22,7 +25,7 @@ export default function Hero() {
       id="home"
       className="relative h-screen flex flex-col justify-center items-center text-center text-white"
       style={{
-        backgroundImage: `linear-gradient(135deg, rgba(211, 47, 47, 0.8), rgba(183, 28, 28, 0.8)), url('https://images.unsplash.com/photo-1615461066841-6116ecaaba0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')`,
+        backgroundImage: `linear-gradient(135deg, rgba(8, 145, 178, 0.8), rgba(16, 185, 129, 0.8)), url('https://images.unsplash.com/photo-1615461066841-6116ecaaba0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
@@ -32,24 +35,35 @@ export default function Hero() {
       
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto px-4">
+        {/* Logo */}
+        <div className="mb-8 flex justify-center">
+          <div className="relative">
+            <div className="w-32 h-32 md:w-40 md:h-40 flex items-center justify-center bg-red-500 rounded-full shadow-2xl animate-fade-in-up border-4 border-white/30">
+              <span className="text-white text-6xl md:text-7xl">❤</span>
+            </div>
+            {/* Glow effect */}
+            <div className="absolute inset-0 w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-r from-red-500/20 to-pink-500/20 blur-xl -z-10 animate-pulse"></div>
+          </div>
+        </div>
+        
         <h1 className="text-4xl md:text-6xl font-bold mb-6 text-shadow-lg animate-fade-in-up">
-          রক্তের বন্ধনে গড়ি, মানবিক কলমাকান্দা
+          {t('heroTitle')}
         </h1>
         <p className="text-lg md:text-2xl mb-8 animate-fade-in-up-delay">
-          আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একটি মুমূর্ষু প্রাণ
+          {t('heroSubtitle')}
         </p>
         <div className="space-x-4 animate-fade-in-up-delay-2">
           <button
             onClick={scrollToContact}
             className="btn-primary"
           >
-            রক্তের জন্য যোগাযোগ করুন
+            {t('contactForBlood')}
           </button>
           <button
             onClick={scrollToAbout}
             className="btn-outline"
           >
-            আরও জানুন
+            {t('learnMore')}
           </button>
         </div>
       </div>

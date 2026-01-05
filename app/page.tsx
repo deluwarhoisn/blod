@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
+import BloodDonationInfo from '@/components/BloodDonationInfo'
 import Services from '@/components/Services'
 import Stats from '@/components/Stats'
 import Contact from '@/components/Contact'
@@ -30,6 +31,7 @@ export default function Home() {
       <ScrollIndicator progress={scrollProgress} />
       <Navbar />
       <Hero />
+      <BloodDonationInfo />
       <About />
       <Services />
       <Stats />

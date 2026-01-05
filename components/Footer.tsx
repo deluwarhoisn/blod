@@ -32,7 +32,7 @@ export default function Footer() {
                 <FaPhoneAlt />
                 <span>+৮৮ ০৯৬ ৩৮ ৫৫ ৮০ ৫৭</span>
               </div>
-              <p className="text-gray-300">২ৄ ঘন্টা সেবা</p>
+              <p className="text-gray-300">২৪ ঘন্টা সেবা</p>
             </div>
           </div>
 
@@ -62,15 +62,32 @@ export default function Footer() {
 
         {/* Bottom Section */}
         <div className="border-t border-gray-600 pt-8 text-center">
+          {/* Logo */}
+          <div className="mb-6 flex justify-center">
+            <div className="w-16 h-16 flex items-center justify-center bg-red-500 rounded-full shadow-lg">
+              <span className="text-white text-2xl">❤</span>
+            </div>
+          </div>
+          
           <p className="mb-2">
             &copy; ২০২৬ | কলমাকান্দা যুব রক্তদান ফাউন্ডেশন। সকল স্বত্ব সংরক্ষিত।
           </p>
           <p className="text-lg font-bold text-green-400 mb-2">
             "কলমাকান্দা যুব রক্তদান ফাউন্ডেশন" সবার পাশে, সব সময় ।
           </p>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-gray-400 mb-4">
             একটি অরাজনৈতিক বেছাশোনা রক্তদান ও সামাজিক সংগঠন
           </p>
+          
+          {/* Developer Info */}
+          <div className="border-t border-gray-700 pt-4 mt-4">
+            <p className="text-sm text-gray-400">
+              Developed by <span className="text-accent font-semibold">Deluwar Hossain</span>
+            </p>
+            <p className="text-xs text-gray-500 mt-1">
+              Contact: <a href="mailto:babuhossen301@gmail.com" className="text-accent hover:text-accent-light transition-colors">babuhossen301@gmail.com</a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
